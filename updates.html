@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>อัปเดตตามวันที่ — PresenceDetection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="nav-wrap">
+    <header class="nav">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+        <span>PresenceDetection</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Pages">
+        <a class="nav-tab" href="index.html">ภาพรวมระบบ</a>
+        <a class="nav-tab active" href="updates.html">อัปเดตตามวันที่</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn primary" href="https://kkong0s.github.io/PresenceDetection-Presentation/" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>สไลด์ + คลิป</span>
+        </a>
+        <button class="btn" id="btnTheme">Dark</button>
+      </div>
+    </header>
+  </div>
+
+  <main class="wrap">
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+        <div>
+          <span class="pill p-blue" style="margin-bottom:8px;">Progress Log · แยกตามวันที่</span>
+          <h1 style="margin:4px 0 6px;">บันทึกความคืบหน้าของโปรเจกต์</h1>
+          <p class="lead">ไล่เรียงจากวันล่าสุดย้อนกลับไป เพื่อให้เห็นชัดว่าแต่ละวันแก้ปัญหาอะไร เจออะไร และทำอะไรต่อ (เพิ่มวันใหม่ได้ทันทีในไฟล์ <code>updates-data.js</code>)</p>
+        </div>
+        <div class="seg" id="dateFilters">
+          <button class="seg-btn active" data-tag="all">ทั้งหมด</button>
+          <button class="seg-btn" data-tag="d4">D4 คลิปจริง</button>
+          <button class="seg-btn" data-tag="benchmark">SAIVT / G329</button>
+          <button class="seg-btn" data-tag="docs">เอกสาร &amp; PDPA</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline" id="timeline"></section>
+  </main>
+
+  <script src="updates-data.js"></script>
+  <script>
+    const tl = document.getElementById("timeline");
+    const tagPill = { d4: "p-green", benchmark: "p-amber", docs: "p-blue" };
+
+    function render(filter) {
+      const items = filter === "all" ? window.PROJECT_UPDATES : window.PROJECT_UPDATES.filter(u => u.tag === filter);
+      tl.innerHTML = items.map(u => `
+        <article class="tl-item">
+          <span class="tl-dot ${u.dot || ""}" aria-hidden="true"></span>
+          <div class="tl-head">
+            <span class="tl-date">${u.date} · ${u.dateThai}</span>
+            <span class="pill ${tagPill[u.tag] || "p-blue"}">${u.tagLabel}</span>
+          </div>
+          <h2 class="tl-title">${u.title}</h2>
+          <p style="margin:0 0 10px; font-size:14px; color:var(--ink-2);">${u.summary}</p>
+          <ul class="clean" style="margin-bottom:10px;">
+            ${u.bullets.map(b => `<li>${b}</li>`).join("")}
+          </ul>
+          <div style="font-size:12.8px; color:var(--blue); font-weight:600;">ขั้นต่อไป: ${u.next}</div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("dateFilters").addEventListener("click", e => {
+      const b = e.target.closest(".seg-btn");
+      if (!b) return;
+      document.querySelectorAll("#dateFilters .seg-btn").forEach(x => x.classList.toggle("active", x === b));
+      render(b.dataset.tag);
+    });
+    render("all");
+
+    const btnTheme = document.getElementById("btnTheme");
+    const savedTheme = localStorage.getItem("pd-theme");
+    if (savedTheme === "dark") { document.documentElement.setAttribute("data-theme", "dark"); btnTheme.textContent = "Light"; }
+    btnTheme.addEventListener("click", () => {
+      const html = document.documentElement;
+      const dark = html.getAttribute("data-theme") === "dark";
+      const next = dark ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      localStorage.setItem("pd-theme", next);
+      btnTheme.textContent = dark ? "Dark" : "Light";
+    });
+  </script>
+</body>
+</html>
