@@ -57,8 +57,8 @@
           <!-- Step 1: Camera -->
           <rect x="8" y="16" width="166" height="116" rx="16" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
           <rect x="24" y="30" width="32" height="32" rx="9" fill="#0071e3" fill-opacity="0.14"/>
-          <g transform="translate(31,37)" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 10l4-2v8l-4-2"/><rect x="2" y="6" width="14" height="12" rx="2"/>
+          <g transform="translate(31,37) scale(0.75)" stroke="#0071e3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 10l5-3v10l-5-3"/><rect x="2" y="6" width="14" height="12" rx="2"/>
           </g>
           <text x="66" y="44" font-size="11" font-weight="700" fill="#0071e3">ขั้น 1 · รับภาพ</text>
           <text x="66" y="60" font-size="13.5" font-weight="700" fill="currentColor">กล้อง D4 ชั้น 1</text>
@@ -71,7 +71,7 @@
           <!-- Step 2: Detect -->
           <rect x="206" y="16" width="166" height="116" rx="16" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
           <rect x="222" y="30" width="32" height="32" rx="9" fill="#0071e3" fill-opacity="0.14"/>
-          <g transform="translate(229,37)" stroke="#0071e3" stroke-width="2" stroke-linecap="round">
+          <g transform="translate(229,37) scale(0.75)" stroke="#0071e3" stroke-width="2.2" stroke-linecap="round">
             <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/>
           </g>
           <text x="264" y="44" font-size="11" font-weight="700" fill="#0071e3">ขั้น 2 · หาคน</text>
@@ -85,8 +85,8 @@
           <!-- Step 3: Track -->
           <rect x="404" y="16" width="166" height="116" rx="16" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
           <rect x="420" y="30" width="32" height="32" rx="9" fill="#0071e3" fill-opacity="0.14"/>
-          <g transform="translate(427,37)" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="5" cy="17" r="2.5"/><circle cx="12" cy="11" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7 15.5l3.2-3M14 9.5l3.2-2.2"/>
+          <g transform="translate(427,37) scale(0.75)" stroke="#0071e3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="7" r="4"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/>
           </g>
           <text x="462" y="44" font-size="11" font-weight="700" fill="#0071e3">ขั้น 3 · ตามคน</text>
           <text x="462" y="60" font-size="13.5" font-weight="700" fill="currentColor">OC-SORT</text>
@@ -99,8 +99,8 @@
           <!-- Step 4: Gate -->
           <rect x="602" y="16" width="166" height="116" rx="16" fill="#16a34a" fill-opacity="0.09" stroke="#16a34a" stroke-opacity="0.38"/>
           <rect x="618" y="30" width="32" height="32" rx="9" fill="#16a34a" fill-opacity="0.16"/>
-          <g transform="translate(625,37)" stroke="#15803d" stroke-width="2" stroke-linecap="round">
-            <line x1="4" y1="18" x2="18" y2="4"/><polyline points="7 4 18 4 18 15"/>
+          <g transform="translate(625,37) scale(0.75)" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="3" x2="12" y2="21" stroke-dasharray="3 3"/><path d="M4 12h14"/><polyline points="14 8 18 12 14 16"/>
           </g>
           <text x="660" y="44" font-size="11" font-weight="700" fill="#15803d">ขั้น 4 · นับข้ามเส้น</text>
           <text x="660" y="60" font-size="13.5" font-weight="700" fill="currentColor">2-Zone เส้นเฉียง</text>
@@ -113,7 +113,7 @@
           <!-- Step 5: Privacy / Count -->
           <rect x="800" y="16" width="172" height="116" rx="16" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
           <rect x="816" y="30" width="32" height="32" rx="9" fill="#d97706" fill-opacity="0.15"/>
-          <g transform="translate(823,37)" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(823,37) scale(0.75)" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><polyline points="9 12 11 14 15 10"/>
           </g>
           <text x="858" y="44" font-size="11" font-weight="700" fill="#b45309">ขั้น 5 · PDPA</text>
@@ -200,7 +200,7 @@
     <!-- ==================== 3. WALL OCCLUSION VS DIAGONAL LINE (SVG + REAL PHOTOS) ==================== -->
     <section class="card">
       <h2>
-        <span class="ico ico-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="9 5 19 5 19 15"/></svg></span>
+        <span class="ico ico-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21" stroke-dasharray="3 3"/><path d="M4 12h14"/><polyline points="14 8 18 12 14 16"/></svg></span>
         <span>2. ปรับเส้นนับใหม่ — แก้ปัญหากำแพงบังมุมกล้อง</span>
       </h2>
       <p class="sub-desc">จุดพลาดส่วนใหญ่ (70%) ไม่ได้มาจากโมเดลหรือความมืด แต่มาจากเส้นเดิมไปวางชิดขอบกำแพงเขียว</p>
